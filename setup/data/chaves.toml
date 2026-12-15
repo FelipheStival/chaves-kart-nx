@@ -1,0 +1,14 @@
+# Chaves Kart para Nintendo Switch
+game_data_root = "/switch/chaves-nx/game"
+user_data_root = "/switch/chaves-nx/user"
+banjo_renderer = "renut"
+renut_gpu_backend = "deko3d"
+log_level = "info"
+renut_boot_marks = true
+log_flush_interval = 1
+chaves_d3d_trace = false
+dmc_renut_view_sync_write_seq = true
+asura_renut_stacked_resolve_alias = true
+blur_renut_wipe_overwritten = true
+log_file_writer = true
+banjo_renut_dynamic_resolution_handheld = true
