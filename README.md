@@ -4,6 +4,8 @@
 
 <h1 align="center">Chaves Kart — Nintendo Switch (deko3d) 🇧🇷</h1>
 
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">Port não oficial, feito no Brasil, de <b>El Chavo Kart (Xbox 360, Title ID <code>475807D7</code>)</b>, rodando nativo no Nintendo Switch por recompilação estática com <b>ReXGlue</b> e o renderizador <b>deko3d do reNut</b> (<code>chaves.nro</code>), compilado com LTO e PGO.</p>
 
 > [!IMPORTANT]
