@@ -53,15 +53,16 @@ def fail(message):
     raise SystemExit(1)
 
 
-def run(step, command, log, env=None):
+def run(step, command, log, env=None, optional=False):
     with open(log, 'a', encoding='utf-8', errors='replace') as f:
         f.write('\n$ ' + ' '.join(command) + '\n')
         f.flush()
         # cwd: the output folder, so that relative paths never cross drives on Windows
         code = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT, env=env,
                               cwd=os.path.dirname(log)).returncode
-    if code:
+    if code and not optional:
         fail(f'a etapa "{step}" falhou (código {code}). Detalhes em {log}')
+    return code == 0
 
 
 def find_game(path):
@@ -85,9 +86,10 @@ def main():
 
     game = find_game(a.game or input('Arraste aqui a pasta do jogo extraído e aperte Enter:\n> '))
     bin_dir, data, scripts = (os.path.abspath(p) for p in (a.bin, a.data, a.scripts))
-    scan_tool, recomp, cross, zstd = (os.path.join(bin_dir, n + EXE)
-                                      for n in ('ue3_shader_scan', 'XenosRecomp', 'spirv-cross', 'zstd'))
-    for f in (scan_tool, recomp, cross, zstd, os.path.join(data, 'chaves.nro'), os.path.join(data, 'chaves.toml'),
+    scan_tool, recomp, cross, zstd, uam = (os.path.join(bin_dir, n + EXE)
+                                           for n in ('ue3_shader_scan', 'XenosRecomp', 'spirv-cross', 'zstd', 'uam'))
+    variants = os.path.join(data, 'variants.txt')
+    for f in (scan_tool, recomp, cross, zstd, uam, variants, os.path.join(data, 'chaves.nro'), os.path.join(data, 'chaves.toml'),
               os.path.join(data, 'shaders.patch'), os.path.join(data, 'shader_common.h')):
         if not os.path.isfile(f):
             fail(f'falta {f}: o pacote do setup está incompleto')
@@ -121,23 +123,23 @@ def main():
     def say(text):
         print(f'[{int(time.time() - start) // 60:02}:{int(time.time() - start) % 60:02}] {text}', flush=True)
 
-    say('1/6 Lendo os shaders do jogo...')
+    say('1/7 Lendo os shaders do jogo...')
     run('extrair shaders', [scan_tool, dump, os.path.join(game, 'ChavoKartGame', 'CookedXbox360'),
                             os.path.join(game, 'Engine')], log, env)
     run('completar shaders', script('chaves_shader_patch.py', 'apply', dump, os.path.join(data, 'shaders.patch')), log)
 
     common = os.path.join(data, 'shader_common.h')
-    say('2/6 Preparando os shaders...')
+    say('2/7 Preparando os shaders...')
     e = dict(env, BANJO_HLSL_DUMP_ONLY='1')
     run('gerar HLSL', [recomp, dump, os.path.join(work, 'pass1.cpp'), common, early], log, e)
     run('ajustar HLSL', script('renut_early_alpha.py', early, '--jobs', str(a.jobs)), log, env)
 
-    say('3/6 Compilando os shaders (a etapa mais demorada)...')
+    say('3/7 Compilando os shaders (a etapa mais demorada)...')
     e = dict(env, BANJO_HLSL_OVERRIDE=early, BANJO_DEKO3D_SPIRV_DIR=spirv)
     run('compilar SPIR-V', [recomp, dump, os.path.join(work, 'cache.cpp'), common], log, e)
 
     shutil.rmtree(early)
-    say('4/6 Convertendo para o Switch...')
+    say('4/7 Convertendo para o Switch...')
     run('converter GLSL', script('chaves_setup_glsl.py', '--spirv', spirv, '--out', shaders, '--cross', cross,
                                  '--jobs', str(a.jobs)), log, env)
     shutil.rmtree(spirv)
@@ -145,13 +147,24 @@ def main():
     run('otimizar GLSL', script('deko3d_glsl_opt.py', '--in', os.path.join(shaders, 'glsl'),
                                 '--out', os.path.join(shaders, 'glsl_opt')), log, env)
 
-    say('5/6 Empacotando...')
+    say('5/7 Empacotando...')
     package = os.path.join(work, 'package')
     run('empacotar', script('deko3d_shader_package.py', '--glsl', os.path.join(shaders, 'glsl_opt'), '--out', package),
         log, env)
     shutil.copyfile(os.path.join(package, 'deko3d_glsl.bin'), os.path.join(target, 'deko3d_glsl.bin'))
 
-    say('6/6 Montando a pasta do cartão SD...')
+    say('6/7 Compilando o cache do console (evita travadas)...')
+    cache = os.path.join(target, 'deko3d_shaders.bin')
+    # optional: without the cache the game works, the console compiles each shader the first time it draws with it
+    if not run('compilar o cache', script('chaves_variant_cache.py', '--variants', variants, '--glsl',
+                                          os.path.join(shaders, 'glsl_opt'), '--uam', uam, '--out', cache,
+                                          '--jobs', str(a.jobs)), log, env, optional=True):
+        print(f'AVISO: não consegui compilar o cache; o jogo funciona, mas trava mais no começo. Detalhes em {log}')
+    # an index left by an older cache: the console makes a new one
+    if os.path.isfile(cache + '.idx'):
+        os.remove(cache + '.idx')
+
+    say('7/7 Montando a pasta do cartão SD...')
     for n in ('chaves.nro', 'chaves.toml'):
         shutil.copyfile(os.path.join(data, n), os.path.join(target, n))
     if not a.no_copy:

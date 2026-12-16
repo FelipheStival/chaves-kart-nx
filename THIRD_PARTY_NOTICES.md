@@ -101,3 +101,9 @@ components are listed in its `NOTICES.md`.
 Beautiful Katamari is a trademark of Bandai Namco Entertainment; the icon (`tools/switch/icon/katamari_icon.jpg`,
 `app/icon/app.ico`) is its cover artwork, © Bandai Namco. Nintendo Switch is a trademark of Nintendo. Xbox 360 is a
 trademark of Microsoft. This project is not affiliated with or endorsed by any of them.
+
+## The setup's shader compiler
+
+`setup/bin/windows/uam.exe` (release package) is **uam** by fincs, a modified version: zlib licence, with Mesa sources
+under MIT and SwitchWakerHD's patches under MPL-2.0, and the changes of the ports this one is derived from. Its licence
+is in `setup/LICENSE-uam.txt`.

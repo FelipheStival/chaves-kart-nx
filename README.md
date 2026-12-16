@@ -96,19 +96,20 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `chaves-kart-nx-0.0.1.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
+1. Baixe o `chaves-kart-nx-0.0.2.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
-4. Espere as 6 etapas terminarem:
+4. Espere as 7 etapas terminarem:
 
    | Etapa | O que aparece na janela |
    |---|---|
-   | 1/6 | Lendo os shaders do jogo |
-   | 2/6 | Preparando os shaders |
-   | 3/6 | Compilando os shaders (a etapa mais demorada) |
-   | 4/6 | Convertendo para o Switch |
-   | 5/6 | Empacotando |
-   | 6/6 | Montando a pasta do cartão SD |
+   | 1/7 | Lendo os shaders do jogo |
+   | 2/7 | Preparando os shaders |
+   | 3/7 | Compilando os shaders (a etapa mais demorada) |
+   | 4/7 | Convertendo para o Switch |
+   | 5/7 | Empacotando |
+   | 6/7 | Compilando o cache do console (evita travadas) |
+   | 7/7 | Montando a pasta do cartão SD |
 
 5. Copie a pasta `sd/switch` para a **raiz do cartão SD**.
 
@@ -119,6 +120,7 @@ sdmc:/switch/chaves-nx/
 ├── chaves.nro           <- o port
 ├── chaves.toml          <- configuração
 ├── deko3d_glsl.bin      <- shaders, gerados no seu computador
+├── deko3d_shaders.bin   <- cache já compilado, gerado no seu computador
 └── game/                <- cópia dos arquivos do seu jogo
     ├── default.xex
     ├── ChavoKartGame/
@@ -129,7 +131,7 @@ Depois de jogar, o console cria na mesma pasta:
 
 - `user/` com os seus dados salvos;
 - `logs/` com os registros, úteis para relatar problemas;
-- `deko3d_shaders.bin` com os shaders já compilados.
+- novos shaders compilados, acrescentados ao `deko3d_shaders.bin`.
 
 > [!TIP]
 > Ao atualizar o port, junte as pastas e substitua os arquivos. Não apague a pasta `user/`.
@@ -184,6 +186,7 @@ Para conferir se o download está íntegro:
 | `bin/windows/ue3_shader_scan.exe` | 307.200 bytes | `92af532427cf33ad53f36b07f23c27df1d2c9d65f884ad85c90d31096d35d7a7` |
 | `bin/windows/spirv-cross.exe` | 3.359.744 bytes | `e2192e7c4d581d0d7284e6e94a0e4a3a7ed08497c838398ed7e1234ddb68a0f5` |
 | `bin/windows/zstd.exe` | 888.320 bytes | `945c0730da9469d4c62f026aecb761adb6be37553031a454567e5db745ccc491` |
+| `bin/windows/uam.exe` | 2.447.872 bytes | `a2d754dae2ef460c55b3becce0c78e7ee26b32d7598007a0f37c83e8a1bc4a05` |
 
 ---
 
@@ -244,7 +247,7 @@ Média de cerca de **31 FPS**.
 
 ## Problemas conhecidos
 
-- Na primeira vez em cada pista, o jogo pode travar por alguns segundos enquanto compila shaders. Eles ficam salvos no cartão SD.
+- O `setup` já compila parte dos shaders no seu computador. Os que faltam são compilados pelo console na primeira vez que aparecem, com travadas curtas, e ficam salvos no cartão SD.
 
 ---
 

@@ -95,19 +95,20 @@ GameFolder/
 
 ## How to install
 
-1. Download `chaves-kart-nx-0.0.1.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
+1. Download `chaves-kart-nx-0.0.2.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
-4. Wait for the 6 steps:
+4. Wait for the 7 steps:
 
    | Step | Message on screen | Meaning |
    |---|---|---|
-   | 1/6 | Lendo os shaders do jogo | Reading the game's shaders |
-   | 2/6 | Preparando os shaders | Preparing the shaders |
-   | 3/6 | Compilando os shaders | Compiling the shaders (the longest step) |
-   | 4/6 | Convertendo para o Switch | Converting for the Switch |
-   | 5/6 | Empacotando | Packing |
-   | 6/6 | Montando a pasta do cartão SD | Building the SD card folder |
+   | 1/7 | Lendo os shaders do jogo | Reading the game's shaders |
+   | 2/7 | Preparando os shaders | Preparing the shaders |
+   | 3/7 | Compilando os shaders | Compiling the shaders (the longest step) |
+   | 4/7 | Convertendo para o Switch | Converting for the Switch |
+   | 5/7 | Empacotando | Packing |
+   | 6/7 | Compilando o cache do console (evita travadas) | Compiling the console cache (less stutter) |
+   | 7/7 | Montando a pasta do cartão SD | Building the SD card folder |
 
 5. Copy the `sd/switch` folder to the **root of the SD card**.
 
@@ -118,10 +119,11 @@ sdmc:/switch/chaves-nx/
 ├── chaves.nro           <- the port
 ├── chaves.toml          <- settings
 ├── deko3d_glsl.bin      <- shaders, generated on your computer
+├── deko3d_shaders.bin   <- precompiled cache, generated on your computer
 └── game/                <- copy of your game files
 ```
 
-After you play, the console creates `user/` (save data), `logs/` and `deko3d_shaders.bin` (compiled shaders) in the same folder.
+After you play, the console creates `user/` (save data), `logs/` in the same folder, and adds newly compiled shaders to `deko3d_shaders.bin`.
 
 > [!TIP]
 > When updating the port, merge the folders and replace the files. Do not delete `user/`.
@@ -163,6 +165,7 @@ The setup **does not compile the port**: `chaves.nro` is prebuilt. Your computer
 | `bin/windows/ue3_shader_scan.exe` | 307,200 bytes | `92af532427cf33ad53f36b07f23c27df1d2c9d65f884ad85c90d31096d35d7a7` |
 | `bin/windows/spirv-cross.exe` | 3,359,744 bytes | `e2192e7c4d581d0d7284e6e94a0e4a3a7ed08497c838398ed7e1234ddb68a0f5` |
 | `bin/windows/zstd.exe` | 888,320 bytes | `945c0730da9469d4c62f026aecb761adb6be37553031a454567e5db745ccc491` |
+| `bin/windows/uam.exe` | 2,447,872 bytes | `a2d754dae2ef460c55b3becce0c78e7ee26b32d7598007a0f37c83e8a1bc4a05` |
 
 ---
 
@@ -221,7 +224,7 @@ Around **31 FPS** on average.
 
 ## Known issues
 
-- The first time on each track, the game may freeze for a few seconds while compiling shaders. They are saved to the SD card.
+- The setup precompiles part of the shaders on your computer. The console compiles the rest the first time they appear, with short stutters, and saves them to the SD card.
 
 ---
 
