@@ -11,6 +11,8 @@
 > [!IMPORTANT]
 > **You need your own copy of the game.** The port ships no game files: the shaders are assembled on your computer from your copy. The release package includes `chaves.nro`, which contains the game's code recompiled for the Switch, and `shaders.patch`, with small pieces of shaders that are not in the game files.
 
+> **New in 0.0.3:** fixes the Maracanã grass, which showed black on the console, and adds 12 missing shaders to `shaders.patch`. If you have an earlier version, run the `setup` again, replace the files on the SD card and keep the `user` folder.
+
 > [!NOTE]
 > The setup tool's messages are in Portuguese. This page explains each of them.
 
@@ -95,7 +97,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `chaves-kart-nx-0.0.2.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
+1. Download `chaves-kart-nx-0.0.3.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps:
@@ -159,7 +161,7 @@ The setup **does not compile the port**: `chaves.nro` is prebuilt. Your computer
 
 | File (inside `setup/`) | Size | SHA-256 |
 |---|---|---|
-| `data/chaves.nro` | 97,378,796 bytes | `3b2989a906679c89a6c7dc392bc0b17c24e407fed9cd155f13dfb4813f62d485` |
+| `data/chaves.nro` | 97,378,796 bytes | `0058d8e6ea3f369a046bc42c7bdd25a0184ed879c0db76a38f773652b8e25318` |
 | `data/chaves.toml` | 447 bytes | `067ad9de380d2bd92442679cfd6c8d7cde9736e1a3d0225d5c2874983441b521` |
 | `bin/windows/XenosRecomp.exe` | 1,398,272 bytes | `ac5a15cb27bc69c329c8aa5f073076bff561bcf04a2499e3921d07a61f885df5` |
 | `bin/windows/ue3_shader_scan.exe` | 307,200 bytes | `92af532427cf33ad53f36b07f23c27df1d2c9d65f884ad85c90d31096d35d7a7` |
