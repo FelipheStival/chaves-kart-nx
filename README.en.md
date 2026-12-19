@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **You need your own copy of the game.** The port ships no game files: the shaders are assembled on your computer from your copy. The release package includes `chaves.nro`, which contains the game's code recompiled for the Switch, and `shaders.patch`, with small pieces of shaders that are not in the game files.
 
-> **New in 0.0.3:** fixes the Maracanã grass, which showed black on the console, and adds 12 missing shaders to `shaders.patch`. If you have an earlier version, run the `setup` again, replace the files on the SD card and keep the `user` folder.
+> **New in 0.0.4:** `shaders.patch` now rebuilds 3 more shaders that the game creates while it runs (character select froze without them). If you have an earlier version, run the `setup` again, replace the files on the SD card and keep the `user` folder.
 
 > [!NOTE]
 > The setup tool's messages are in Portuguese. This page explains each of them.
@@ -97,7 +97,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `chaves-kart-nx-0.0.3.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
+1. Download `chaves-kart-nx-0.0.4.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps:

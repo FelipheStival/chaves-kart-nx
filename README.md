@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **Você precisa da sua própria cópia do jogo.** O port não traz os arquivos do jogo: os shaders são montados no seu computador, a partir da sua cópia. O pacote da release inclui o `chaves.nro`, que contém o código do jogo recompilado para o Switch, e o `shaders.patch`, com pequenos trechos dos shaders que não estão nos arquivos do jogo.
 
-> **Novidades na 0.0.3:** corrige o gramado do Maracanã, que aparecia preto no console, e inclui no `shaders.patch` 12 shaders que faltavam. Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD e manter a pasta `user`.
+> **Novidades na 0.0.4:** o `shaders.patch` agora reconstrói mais 3 shaders que o jogo cria durante a execução (a seleção de personagem congelava sem eles). Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD e manter a pasta `user`.
 
 ---
 
@@ -98,7 +98,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `chaves-kart-nx-0.0.3.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
+1. Baixe o `chaves-kart-nx-0.0.4.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
