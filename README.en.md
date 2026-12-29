@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **You need your own copy of the game.** The port ships no game files: the shaders are assembled on your computer from your copy. The release package includes `chaves.nro`, which contains the game's code recompiled for the Switch, and `shaders.patch`, with small pieces of shaders that are not in the game files.
 
-> **New in 0.0.4:** `shaders.patch` now rebuilds 3 more shaders that the game creates while it runs (character select froze without them). If you have an earlier version, run the `setup` again, replace the files on the SD card and keep the `user` folder.
+> **New in 0.0.5:** dynamic resolution now works (it was never applied before), a 30 fps cap, the port menu (**L3 + R3**) and more precompiled shaders. If you have an earlier version, run the `setup` again, replace the files on the SD card, delete `switch/chaves-nx/deko3d_shaders.bin.idx` and keep the `user` folder.
 
 > [!NOTE]
 > The setup tool's messages are in Portuguese. This page explains each of them.
@@ -97,7 +97,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `chaves-kart-nx-0.0.4.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
+1. Download `chaves-kart-nx-0.0.5.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps:
@@ -152,6 +152,9 @@ python setup.py --game D:\ElChavoKart --out D:\output
 | `--out` | Where to build the SD card folder (default: `sd`, next to `setup.py`). |
 | `--no-copy` | Does not copy the game files, useful to update only the port. |
 | `--jobs` | How many processes to run in parallel. |
+| `--logs` | The `logs` folder copied from `switch/chaves-nx/` on the card. The shaders the console compiled while you played go into `data/variants.txt` and into the cache, so they do not stutter again. |
+
+After a few races, run it again with `--logs` and copy the new `deko3d_shaders.bin` to the card (delete the old `deko3d_shaders.bin.idx`). To contribute, send the updated `data/variants.txt`: it holds only hashes and numbers, no game data.
 
 ---
 
@@ -212,6 +215,10 @@ input_xbox_layout = false
 |---|---|
 | `banjo_renut_dynamic_resolution_handheld` | In handheld mode, lowers the resolution on heavy scenes. On by default. |
 | `input_xbox_layout` | `true` (default): buttons by position. `false`: by letter. |
+| `banjo_renut_dynamic_gpu_ms` | GPU time per frame that dynamic resolution aims for. Ships as `27.0`. |
+| `frame_cap` | Frame limit. Ships as `"30"`; `"Off"` removes it. |
+| `banjo_renut_upscale_filter` | Upscaling filter of the 3D image. Ships as `5` (FSR Lite); `0` is bilinear. |
+| `input_menu_combo` | Buttons that open the port menu. Ships as `"LSTICK+RSTICK"` (L3 + R3); `+` closes it. |
 | `log_level` | How much the port writes to `logs/`. Ships as `info`. |
 
 The disc has Brazilian Portuguese, Spanish (Mexico and Spain) and English. In testing, the game started in **Brazilian Portuguese**.
@@ -220,7 +227,7 @@ The disc has Brazilian Portuguese, Spanish (Mexico and Spain) and English. In te
 
 ## Performance
 
-Around **31 FPS** on average.
+Capped at **30 FPS** in handheld mode. Some tracks still drop to about 25 because the CPU cannot keep up; dynamic resolution does not help there. TV mode has not been tested in this version.
 
 ---
 

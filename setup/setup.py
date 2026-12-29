@@ -82,6 +82,8 @@ def main():
     ap.add_argument('--scripts', default=os.path.join(HERE, 'scripts'))
     ap.add_argument('--jobs', type=int, default=max(1, min(60, (os.cpu_count() or 4) - 1)))
     ap.add_argument('--no-copy', action='store_true', help='não copiar os arquivos do jogo para a pasta do SD')
+    ap.add_argument('--logs', help='pasta "logs" copiada do cartão: os shaders que o console compilou jogando entram '
+                                   'em data/variants.txt e no cache')
     a = ap.parse_args()
 
     game = find_game(a.game or input('Arraste aqui a pasta do jogo extraído e aperte Enter:\n> '))
@@ -155,6 +157,9 @@ def main():
 
     say('6/7 Compilando o cache do console (evita travadas)...')
     cache = os.path.join(target, 'deko3d_shaders.bin')
+    if a.logs:
+        run('ler os logs', script('chaves_variants_from_logs.py', '--logs', os.path.abspath(a.logs), '--glsl',
+                                  os.path.join(shaders, 'glsl_opt'), '--variants', variants), log, optional=True)
     # optional: without the cache the game works, the console compiles each shader the first time it draws with it
     if not run('compilar o cache', script('chaves_variant_cache.py', '--variants', variants, '--glsl',
                                           os.path.join(shaders, 'glsl_opt'), '--uam', uam, '--out', cache,

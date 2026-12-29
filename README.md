@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **Você precisa da sua própria cópia do jogo.** O port não traz os arquivos do jogo: os shaders são montados no seu computador, a partir da sua cópia. O pacote da release inclui o `chaves.nro`, que contém o código do jogo recompilado para o Switch, e o `shaders.patch`, com pequenos trechos dos shaders que não estão nos arquivos do jogo.
 
-> **Novidades na 0.0.4:** o `shaders.patch` agora reconstrói mais 3 shaders que o jogo cria durante a execução (a seleção de personagem congelava sem eles). Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD e manter a pasta `user`.
+> **Novidades na 0.0.5:** resolução dinâmica funcionando (antes ela nunca era aplicada), trava em 30 fps, menu do port (**L3 + R3**) e mais shaders pré-compilados. Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD, apagar `switch/chaves-nx/deko3d_shaders.bin.idx` e manter a pasta `user`.
 
 ---
 
@@ -98,7 +98,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `chaves-kart-nx-0.0.4.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
+1. Baixe o `chaves-kart-nx-0.0.5.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -162,6 +162,9 @@ python setup.py --game D:\ElChavoKart --out D:\saida
 | `--out` | Onde montar a pasta do cartão SD (padrão: `sd`, ao lado do `setup.py`). |
 | `--no-copy` | Não copia os arquivos do jogo, útil para atualizar só o port. |
 | `--jobs` | Quantos processos usar em paralelo. |
+| `--logs` | Pasta `logs` copiada de `switch/chaves-nx/` no cartão. Os shaders que o console compilou jogando entram em `data/variants.txt` e no cache, e não travam de novo. |
+
+Depois de umas corridas, rode de novo com `--logs` e copie o `deko3d_shaders.bin` novo para o cartão (apague o `deko3d_shaders.bin.idx` antigo). Para contribuir, envie o `data/variants.txt` atualizado: ele só tem hashes e números, sem dados do jogo.
 
 ---
 
@@ -234,6 +237,10 @@ O arquivo `chaves.toml` já vem ajustado. Os itens que mais interessam:
 | Chave | O que faz |
 |---|---|
 | `banjo_renut_dynamic_resolution_handheld` | No modo portátil, baixa a resolução quando a cena pesa. Vem ligado. |
+| `banjo_renut_dynamic_gpu_ms` | Tempo de GPU por quadro que a resolução dinâmica tenta manter. Vem em `27.0`. |
+| `frame_cap` | Limite de quadros. Vem em `"30"`; `"Off"` desliga. |
+| `banjo_renut_upscale_filter` | Filtro de ampliação da imagem 3D. Vem em `5` (FSR Lite); `0` é bilinear. |
+| `input_menu_combo` | Botões que abrem o menu do port. Vem em `"LSTICK+RSTICK"` (L3 + R3); `+` fecha. |
 | `input_xbox_layout` | `true` (padrão): botões por posição. `false`: por letra. |
 | `log_level` | Quanto o port registra em `logs/`. Vem em `info`. |
 
@@ -243,7 +250,7 @@ O disco traz português do Brasil, espanhol (México e Espanha) e inglês. Nos t
 
 ## Desempenho
 
-Média de cerca de **31 FPS**.
+Travado em **30 FPS** no modo portátil. Algumas pistas ainda caem para cerca de 25, porque o processador não acompanha; a resolução dinâmica não resolve esses casos. O modo TV ainda não foi testado nesta versão.
 
 ---
 
