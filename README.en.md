@@ -26,13 +26,14 @@
 4. [Setup package and checksums](#setup-package-and-checksums)
 5. [How to launch](#how-to-launch)
 6. [Controls](#controls)
-7. [Settings](#settings)
-8. [Performance](#performance)
-9. [Known issues](#known-issues)
-10. [How it works](#how-it-works)
-11. [Credits](#credits)
-12. [Legal](#legal)
-13. [License](#license)
+7. [Port menu](#port-menu)
+8. [Settings](#settings)
+9. [Performance](#performance)
+10. [Known issues](#known-issues)
+11. [How it works](#how-it-works)
+12. [Credits](#credits)
+13. [Legal](#legal)
+14. [License](#license)
 
 ---
 
@@ -206,6 +207,25 @@ To make the buttons follow the **letter** instead (Switch `A` acting as `A`), ad
 ```toml
 input_xbox_layout = false
 ```
+
+---
+
+## Port menu
+
+Press both sticks in (**L3 + R3**) at any time to open the menu. While it is open, button presses do not reach the game.
+
+| Button | In the menu |
+|---|---|
+| D-pad or left stick, up and down | Choose an option |
+| D-pad or left stick, left and right | Change the value |
+| `L` / `R` | Switch tabs |
+| `+` | Close and save |
+
+The tabs are **Settings**, **Achievements** and **each player's controls** (1 to 4), where buttons can be remapped.
+
+**Settings** has, among others: frame rate cap, fixed and dynamic resolution (handheld and TV separately), anti-aliasing, upscaling filter, brightness, rumble, language, the buttons that open the menu and how it looks.
+
+Changes are written to `chaves.toml` when the menu closes. Resolution and MSAA apply on closing; options marked with `*` take effect after restarting the game.
 
 ---
 

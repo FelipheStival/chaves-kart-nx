@@ -23,13 +23,14 @@
 4. [Pacote do setup e verificação](#pacote-do-setup-e-verificação)
 5. [Como abrir no Switch](#como-abrir-no-switch)
 6. [Controles](#controles)
-7. [Configuração](#configuração)
-8. [Desempenho](#desempenho)
-9. [Problemas conhecidos](#problemas-conhecidos)
-10. [Como funciona](#como-funciona)
-11. [Agradecimentos](#agradecimentos)
-12. [Aviso legal](#aviso-legal)
-13. [Licença](#licença)
+7. [Menu do port](#menu-do-port)
+8. [Configuração](#configuração)
+9. [Desempenho](#desempenho)
+10. [Problemas conhecidos](#problemas-conhecidos)
+11. [Como funciona](#como-funciona)
+12. [Agradecimentos](#agradecimentos)
+13. [Aviso legal](#aviso-legal)
+14. [Licença](#licença)
 
 ---
 
@@ -227,6 +228,25 @@ Se preferir que os botões sigam a **letra** (o `A` do Switch agindo como `A`), 
 ```toml
 input_xbox_layout = false
 ```
+
+---
+
+## Menu do port
+
+Segure os dois analógicos para dentro (**L3 + R3**) a qualquer momento para abrir o menu. Enquanto ele está aberto, os botões não vão para o jogo.
+
+| Botão | O que faz no menu |
+|---|---|
+| Direcional ou analógico esquerdo, para cima e para baixo | Escolhe a opção |
+| Direcional ou analógico esquerdo, para os lados | Muda o valor |
+| `L` / `R` | Troca de aba |
+| `+` | Fecha e salva |
+
+As abas são **Configurações**, **Conquistas** e os **controles de cada jogador** (1 a 4), onde dá para remapear os botões.
+
+Em **Configurações** estão, entre outras: limite de quadros, resolução fixa e dinâmica (portátil e TV separadas), anti-aliasing, filtro de ampliação, brilho, vibração, idioma, os botões que abrem o menu e a aparência dele.
+
+As mudanças são gravadas no `chaves.toml` quando o menu fecha. A resolução e o MSAA são aplicados ao fechar; as opções marcadas com `*` só valem depois de reiniciar o jogo.
 
 ---
 
