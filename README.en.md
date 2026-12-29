@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **You need your own copy of the game.** The port ships no game files: the shaders are assembled on your computer from your copy. The release package includes `chaves.nro`, which contains the game's code recompiled for the Switch, and `shaders.patch`, with small pieces of shaders that are not in the game files.
 
-> **New in 0.0.5:** dynamic resolution now works (it was never applied before), a 30 fps cap, the port menu (**L3 + R3**) and more precompiled shaders. If you have an earlier version, run the `setup` again, replace the files on the SD card, delete `switch/chaves-nx/deko3d_shaders.bin.idx` and keep the `user` folder.
+> **New in 0.0.6:** **optional** frame generation with Lossless Scaling ([how to enable](#frame-generation-optional)). If you have an earlier version, run the `setup` again, replace the files on the SD card and keep the `user` folder.
 
 > [!NOTE]
 > The setup tool's messages are in Portuguese. This page explains each of them.
@@ -27,13 +27,14 @@
 5. [How to launch](#how-to-launch)
 6. [Controls](#controls)
 7. [Port menu](#port-menu)
-8. [Settings](#settings)
-9. [Performance](#performance)
-10. [Known issues](#known-issues)
-11. [How it works](#how-it-works)
-12. [Credits](#credits)
-13. [Legal](#legal)
-14. [License](#license)
+8. [Frame generation (optional)](#frame-generation-optional)
+9. [Settings](#settings)
+10. [Performance](#performance)
+11. [Known issues](#known-issues)
+12. [How it works](#how-it-works)
+13. [Credits](#credits)
+14. [Legal](#legal)
+15. [License](#license)
 
 ---
 
@@ -98,7 +99,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `chaves-kart-nx-0.0.5.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
+1. Download `chaves-kart-nx-0.0.6.zip` from the [releases page](https://github.com/FelipheStival/chaves-kart-nx/releases) and extract it. Do not use "Source code": it has neither the programs nor `chaves.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps:
@@ -226,6 +227,21 @@ The tabs are **Settings**, **Achievements** and **each player's controls** (1 to
 **Settings** has, among others: frame rate cap, fixed and dynamic resolution (handheld and TV separately), anti-aliasing, upscaling filter, brightness, rumble, language, the buttons that open the menu and how it looks.
 
 Changes are written to `chaves.toml` when the menu closes. Resolution and MSAA apply on closing; options marked with `*` take effect after restarting the game.
+
+---
+
+## Frame generation (optional)
+
+With **Lossless Scaling** (a paid Steam program), the port can show 60 fps from 30 real frames. It ships **off**. Without these files the game runs as usual and the option does not appear in the menu.
+
+1. Buy Lossless Scaling on Steam.
+2. In your library, right-click it, open **Properties → Betas** and choose **`lsfg-vk`**. The other branches do not work.
+3. Install [Node.js](https://nodejs.org).
+4. Run `setup.bat`. When it asks for `Lossless.dll`, drag the file in (usually in `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling`).
+5. Copy the `sd/switch` folder to the card. The files go to `switch/chaves-nx/lsfg`.
+6. In the game, press **L3 + R3** and set "Frame generation (LSFG)" to **30 x2**, with LSFG quality on **Performance**.
+
+Tested only in handheld mode and briefly: with **30 x2 / Performance** the console showed 58 to 60 fps, with the resolution between 612 and 648 lines. **Quality** mode did not keep up. Do not share the DLL or the generated files.
 
 ---
 

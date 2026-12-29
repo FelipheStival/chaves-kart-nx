@@ -3,6 +3,7 @@
 
     python setup.py                      pergunta a pasta do jogo
     python setup.py --game D:\\ElChavoKart --out sd
+    python setup.py --lsfg "C:\\...\\Lossless Scaling\\Lossless.dll"   (opcional: geração de quadros)
 
 Só a biblioteca padrão do Python. Os programas auxiliares vêm em bin/<windows|macos|linux>/.
 """
@@ -73,6 +74,30 @@ def find_game(path):
     return path
 
 
+def lsfg_inputs(a, data, scripts, asked):
+    """Geração de quadros (opcional): (node, conversor, script, Lossless.dll), ou None."""
+    path = a.lsfg
+    if path is None and asked:
+        path = input('\nOpcional, geração de quadros: arraste aqui o Lossless.dll do Lossless Scaling\n'
+                     '(canal "lsfg-vk" da Steam), ou aperte Enter para pular:\n> ')
+    path = (path or '').strip().strip('"\'')
+    if not path:
+        return None
+    path = os.path.abspath(os.path.expanduser(path))
+    node = shutil.which('node')
+    bundle = os.path.join(data, 'lsfgprep-bundle.js')
+    script = os.path.join(scripts, 'lsfg_prepare.mjs')
+    if not os.path.isfile(path):
+        fail(f'não achei o arquivo "{path}"')
+    if not node:
+        fail('para a geração de quadros é preciso o Node.js (https://nodejs.org). Instale e rode o setup de novo, '
+             'ou aperte Enter na pergunta do Lossless.dll para pular.')
+    for f in (bundle, script):
+        if not os.path.isfile(f):
+            fail(f'falta {f}: o pacote do setup está incompleto')
+    return node, bundle, script, path
+
+
 def main():
     ap = argparse.ArgumentParser(description='Monta a pasta do cartão SD do Chaves Kart.')
     ap.add_argument('--game', help='pasta com os arquivos extraídos do jogo (default.xex, ChavoKartGame, Engine)')
@@ -84,6 +109,7 @@ def main():
     ap.add_argument('--no-copy', action='store_true', help='não copiar os arquivos do jogo para a pasta do SD')
     ap.add_argument('--logs', help='pasta "logs" copiada do cartão: os shaders que o console compilou jogando entram '
                                    'em data/variants.txt e no cache')
+    ap.add_argument('--lsfg', help='Lossless.dll (canal lsfg-vk da Steam) para a geração de quadros; opcional')
     a = ap.parse_args()
 
     game = find_game(a.game or input('Arraste aqui a pasta do jogo extraído e aperte Enter:\n> '))
@@ -95,6 +121,7 @@ def main():
               os.path.join(data, 'shaders.patch'), os.path.join(data, 'shader_common.h')):
         if not os.path.isfile(f):
             fail(f'falta {f}: o pacote do setup está incompleto')
+    lsfg = lsfg_inputs(a, data, scripts, asked=not a.game)
 
     if OS == 'windows':
         get_dxc(bin_dir)
@@ -172,6 +199,17 @@ def main():
     say('7/7 Montando a pasta do cartão SD...')
     for n in ('chaves.nro', 'chaves.toml'):
         shutil.copyfile(os.path.join(data, n), os.path.join(target, n))
+    if lsfg:
+        say('Preparando a geração de quadros...')
+        node, bundle, converter, dll = lsfg
+        if not run('geração de quadros', [node, converter, bundle, dll, os.path.join(target, 'lsfg', 'Cache')], log,
+                   optional=True):
+            shutil.rmtree(os.path.join(target, 'lsfg'), ignore_errors=True)
+            with open(log, encoding='utf-8', errors='replace') as f:
+                wrong = 'shader_set_unknown' in f.read()
+            print('AVISO: não preparei a geração de quadros; o resto está pronto. ' +
+                  ('Este Lossless.dll não é do canal "lsfg-vk": na Steam, Lossless Scaling > Propriedades > Betas > '
+                   'lsfg-vk.' if wrong else f'Detalhes em {log}'))
     if not a.no_copy:
         shutil.copytree(game, os.path.join(target, 'game'), dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('$SystemUpdate'))

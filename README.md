@@ -11,7 +11,7 @@
 > [!IMPORTANT]
 > **Você precisa da sua própria cópia do jogo.** O port não traz os arquivos do jogo: os shaders são montados no seu computador, a partir da sua cópia. O pacote da release inclui o `chaves.nro`, que contém o código do jogo recompilado para o Switch, e o `shaders.patch`, com pequenos trechos dos shaders que não estão nos arquivos do jogo.
 
-> **Novidades na 0.0.5:** resolução dinâmica funcionando (antes ela nunca era aplicada), trava em 30 fps, menu do port (**L3 + R3**) e mais shaders pré-compilados. Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD, apagar `switch/chaves-nx/deko3d_shaders.bin.idx` e manter a pasta `user`.
+> **Novidades na 0.0.6:** geração de quadros **opcional** com o Lossless Scaling ([como ativar](#geração-de-quadros-opcional)). Quem já tem uma versão anterior deve rodar o `setup` de novo, substituir os arquivos no cartão SD e manter a pasta `user`.
 
 ---
 
@@ -24,13 +24,14 @@
 5. [Como abrir no Switch](#como-abrir-no-switch)
 6. [Controles](#controles)
 7. [Menu do port](#menu-do-port)
-8. [Configuração](#configuração)
-9. [Desempenho](#desempenho)
-10. [Problemas conhecidos](#problemas-conhecidos)
-11. [Como funciona](#como-funciona)
-12. [Agradecimentos](#agradecimentos)
-13. [Aviso legal](#aviso-legal)
-14. [Licença](#licença)
+8. [Geração de quadros (opcional)](#geração-de-quadros-opcional)
+9. [Configuração](#configuração)
+10. [Desempenho](#desempenho)
+11. [Problemas conhecidos](#problemas-conhecidos)
+12. [Como funciona](#como-funciona)
+13. [Agradecimentos](#agradecimentos)
+14. [Aviso legal](#aviso-legal)
+15. [Licença](#licença)
 
 ---
 
@@ -99,7 +100,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `chaves-kart-nx-0.0.5.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
+1. Baixe o `chaves-kart-nx-0.0.6.zip` na [página de releases](https://github.com/FelipheStival/chaves-kart-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `chaves.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -247,6 +248,21 @@ As abas são **Configurações**, **Conquistas** e os **controles de cada jogado
 Em **Configurações** estão, entre outras: limite de quadros, resolução fixa e dinâmica (portátil e TV separadas), anti-aliasing, filtro de ampliação, brilho, vibração, idioma, os botões que abrem o menu e a aparência dele.
 
 As mudanças são gravadas no `chaves.toml` quando o menu fecha. A resolução e o MSAA são aplicados ao fechar; as opções marcadas com `*` só valem depois de reiniciar o jogo.
+
+---
+
+## Geração de quadros (opcional)
+
+Com o **Lossless Scaling** (programa pago da Steam), o port pode mostrar 60 fps a partir de 30 quadros reais. Vem **desligada**. Sem esses arquivos o jogo funciona normalmente, e a opção nem aparece no menu.
+
+1. Compre o Lossless Scaling na Steam.
+2. Na biblioteca, clique com o botão direito nele, vá em **Propriedades → Betas** e escolha **`lsfg-vk`**. Os outros canais não funcionam.
+3. Instale o [Node.js](https://nodejs.org).
+4. Rode o `setup.bat`. Quando ele pedir o `Lossless.dll`, arraste o arquivo (normalmente em `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling`).
+5. Copie a pasta `sd/switch` para o cartão. Os arquivos ficam em `switch/chaves-nx/lsfg`.
+6. No jogo, aperte **L3 + R3** e escolha **30 x2** em "Geração de fotogramas (LSFG)", com a qualidade em **Desempenho**.
+
+Testado só no modo portátil e por pouco tempo: com **30 x2 / Desempenho** o console mostrou 58 a 60 fps, com a resolução entre 612 e 648 linhas. O modo **Qualidade** não se sustentou. Não compartilhe a DLL nem os arquivos gerados.
 
 ---
 
